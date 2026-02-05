@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Todo List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 min-h-screen py-8 px-4">
+    <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">📝 Simple Todo List</h1>
+            <p class="text-gray-600">简单高效的待办事项管理</p>
+        </div>
+
+        <!-- Add Todo Form -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+            <div class="flex gap-3">
+                <input 
+                    type="text" 
+                    id="todoInput" 
+                    placeholder="添加新的待办事项..."
+                    class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-indigo-500 focus:outline-none transition-colors text-gray-700"
+                    onkeypress="if(event.key === 'Enter') addTodo()"
+                >
+                <button 
+                    onclick="addTodo()"
+                    class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 active:scale-95 transition-all shadow-md hover:shadow-lg"
+                >
+                    添加
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex gap-2 mb-4 bg-white rounded-xl p-2 shadow-md">
+            <button onclick="setFilter('all')" id="filter-all" class="flex-1 px-4 py-2 rounded-lg font-medium transition-all filter-btn active">
+                全部
+            </button>
+            <button onclick="setFilter('active')" id="filter-active" class="flex-1 px-4 py-2 rounded-lg font-medium transition-all filter-btn">
+                未完成
+            </button>
+            <button onclick="setFilter('completed')" id="filter-completed" class="flex-1 px-4 py-2 rounded-lg font-medium transition-all filter-btn">
+                已完成
+            </button>
+        </div>
+
+        <!-- Todo List -->
+        <div id="todoList" class="space-y-3">
+            <!-- Todos will be rendered here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-12">
+            <div class="text-6xl mb-4">🎉</div>
+            <p class="text-gray-500 text-lg">暂无待办事项</p>
+            <p class="text-gray-400 text-sm mt-2">添加一个任务开始吧！</p>
+        </div>
+
+        <!-- Stats Footer -->
+        <div class="mt-6 bg-white/80 backdrop-blur rounded-xl p-4 shadow-md flex justify-between items-center text-sm text-gray-600">
+            <span id="statsText">0 个任务，0 个完成</span>
+            <button 
+                onclick="clearCompleted()"
+                class="px-4 py-2 text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
+            >
+                清除已完成
+            </button>
+        </div>
+    </div>
+
+    <style>
+        .filter-btn {
+            color: #6b7280;
+        }
+        .filter-btn.active {
+            background-color: #4f46e5;
+            color: white;
+        }
+        .filter-btn:not(.active):hover {
+            background-color: #f3f4f6;
+        }
+        .todo-item {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <script src="app.js"></script>
+</body>
+</html>
